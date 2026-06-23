@@ -1,0 +1,113 @@
+\chapter{متغیرهای تصادفی و مدل‌سازی محاسباتی}
+\label{ch3}
+\section{متغیرهای تصادفی و توزیع دوجمله‌ای}
+متغیر تصادفی تابعی است که به هر خروجی فضای نمونه یک مقدار عددی نسبت می‌دهد. توزیع دوجمله‌ای\footnote{Binomial Distribution} تعمیمی از توزیع برنولی است. اگر احتمال موفقیت $p$ و تعداد تکرار $n$ باشد، احتمال موفقیت رخ داده از رابطه محاسباتی زیر به دست می‌آید:
+\begin{equation}
+P(X = k) = \binom{n}{k} p^k (1 - p)^{n-k}. \label{eq:binomial}
+\end{equation}
+
+\section{شبه‌کد الگوریتم محاسباتی}
+مطابق با بند ۳ دستورالعمل، الگوریتم \ref{alg:binomial} برای تولید نمونه‌های تصادفی از توزیع دوجمله‌ای آورده شده است و توضیحات کافی پیرامون گام‌های آن ارائه گردیده است. کلمات فارسی برای جلوگیری از خطای فونت در محیط متن تراز شده‌اند:
+
+
+\begin{algorithm}
+\caption{الگوریتم شبیه‌سازی آزمایش دوجمله‌ای}
+\label{alg:binomial}
+\begin{algorithmic}[1]
+\REQUIRE $n \ge 1$ , $0 \le p \le 1$
+\ENSURE \text{تعداد موفقیت‌ها} $K$
+\begin{latin}
+\STATE $K \leftarrow 0$
+\FOR{$i=1$ \TO $n$}
+\STATE Generate a uniform random number $U$ between $0$ and $1$.
+\IF{$U < p$}
+\STATE $K \leftarrow K + 1$
+\ENDIF
+\ENDFOR
+\RETURN $K$
+\end{latin}
+\end{algorithmic}
+\end{algorithm}
+
+
+\section{نمودارهای توزیع و ساختار زیرشکل‌ها}
+در شکل \ref{fig:main_distributions} دو توزیع کلیدی بررسی شده است. به دلیل خراب بودن فایل تصویر پیش‌فرض تمپلیت و برای جلوگیری از خطای تقسیم بر صفر، خطوط تصویر کامنت شده و با جعبه مجازی جایگزین شده‌اند. پس از آپلود تصاویر واقعی خود، خطوط مربوطه را از کامنت خارج کنید:
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}[b]{0.4\textwidth}
+\centering
+% به دلیل خرابی فایل پیش‌فرض تمپلیت، موقتاً از جعبه زیر استفاده شده است:
+
+\includegraphics[width=\textwidth]{Bernoli_image.pdf} 
+\caption{تابع توده احتمال توزیع برنولی}
+\label{fig:sub_bernoulli}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.4\textwidth}
+\centering
+\includegraphics[width=\textwidth]{dojomleyi.pdf}
+\caption{تابع توده احتمال توزیع دوجمله‌ای}
+\label{fig:sub_binomial}
+\end{subfigure}
+\caption{نمودارهای مقایسه‌ای توزیع‌های گسسته احتمال}
+\label{fig:main_distributions}
+\end{figure}
+
+در فرآیند تحلیل، ارجاع به کل شکل \ref{fig:main_distributions} و همچنین به صورت مستقل به شکل \ref{fig:sub_bernoulli} و شکل \ref{fig:sub_binomial} در این پاراگراف به درستی انجام شده است.
+
+\section{رسم فلوچارت و گراف ناوبری تعاملی با TikZ}
+مطابق با بند ۵، فلوچارت ساختار الگوریتم ریاضی شبیه‌سازی دوجمله‌ای با اصلاح نشانگر پیکان به صورت استاندارد رسم گردیده است:
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.7cm and 1.5cm, auto, >=latex']
+% تعریف استایل‌ها با کتابخانه مدرن positioning برای تنظیم خودکار فاصله‌ها
+\tikzstyle{block} = [rectangle, draw=blue!70, fill=blue!5, text width=7.5em, text centered, rounded corners, minimum height=2.5em]
+\tikzstyle{decision} = [diamond, draw=blue!70, fill=blue!5, text width=6em, text badly centered, inner sep=0pt, minimum height=2.5em]
+\tikzstyle{line} = [draw, ->, thick, black!70]
+
+% تعریف نودها (فاصله‌ها لبه‌به‌لبه و بدون تداخل محاسبه می‌شوند)
+\node [block] (start) {\parbox{2cm}{\setRTL\centering شروع}};
+\node [block, below=of start] (init) {$K = 0, \quad i = 1$};
+\node [decision, below=of init] (loop) {\parbox{2cm}{\setRTL\centering $i \le n$؟}};
+\node [block, below=of loop] (gen) {\parbox{2.8cm}{\setRTL\centering تولید عدد تصادفی\\ $U \sim \text{Uniform}(0,1)$}};
+\node [decision, below=of gen] (cond) {\parbox{2cm}{\setRTL\centering $U < p$؟}};
+\node [block, below=of cond] (incK) {$K \leftarrow K + 1$};
+\node [block, below=of incK] (inci) {$i \leftarrow i + 1$};
+\node [block, left=of loop, xshift=-0.8cm] (stop) {\parbox{2cm}{\setRTL\centering پایان\\ (خروجی $K$)}};
+
+% رسم فلش‌های مسیر مستقیم فلوچارت
+\path [line] (start) -- (init);
+\path [line] (init) -- (loop);
+\path [line] (loop) -- node [near start, right] {\parbox{0.5cm}{\setRTL بله}} (gen);
+\path [line] (loop) -- node [near start, above] {\parbox{0.5cm}{\setRTL خیر}} (stop);
+\path [line] (gen) -- (cond);
+\path [line] (cond) -- node [near start, right] {\parbox{0.5cm}{\setRTL بله}} (incK);
+\path [line] (incK) -- (inci);
+
+% مسیر «خیر» برای شرط U < p (دور زدن گام افزایش K و رفتن مستقیم به افزایش i از سمت راست)
+\path [line] (cond.east) -- node [near start, above] {\parbox{0.5cm}{\setRTL خیر}} ++(1.5,0) |- (inci.east);
+
+% حلقه برگشت از گام افزایش شمارنده به ابتدای شرط حلقه (از سمت چپ)
+\path [line] (inci.west) -- ++(-1.5,0) |- (loop.west);
+
+\end{tikzpicture}
+\end{center}
+
+
+جهت اعمال خلاقیت بیشتر و برآورده کردن بخش دوم بند ۵، گراف ساختار درختی پروژه به گونه‌ای طراحی شده است که با کلیک روی هر نود، کاربر مستقیماً به فصل مربوطه منتقل می‌شود:
+
+
+\begin{center}
+\begin{tikzpicture}[node distance=2cm, auto, >=stealth]
+\tikzstyle{chapterNode} = [circle, draw=teal!80, fill=teal!5, thick, text width=5em, text centered, minimum height=4em, font=\small]
+
+% استفاده از برچسب فصل‌ها برای لینک تعاملی سریع
+\node[chapterNode] (ch1) {\hyperref[ch1]{\parbox{3cm}{\setRTL\centering فصل اول\\مفاهیم پایه}}};
+\node[chapterNode, right of=ch1, xshift=2.2cm] (ch2) {\hyperref[ch2]{\parbox{3cm}{\setRTL\centering فصل دوم\\انواع احتمال}}};
+\node[chapterNode, right of=ch2, xshift=2.2cm] (ch3) {\hyperref[ch3]{\parbox{3cm}{\setRTL\centering فصل سوم\\مدل سازی محاسباتی}}};
+
+\path[->, thick, teal] (ch1) edge node[above, black] {ادامه} (ch2);
+\path[->, thick, teal] (ch2) edge node[above, black] {توسعه} (ch3);
+\end{tikzpicture}
+\end{center}

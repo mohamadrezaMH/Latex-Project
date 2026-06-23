@@ -1,0 +1,51 @@
+%%%  کلاس AUTthesis، نسخه اصلاح‌شده پروژه نرم‌افزار ریاضی
+%%% !TEX TS-program = XeLaTeX
+\documentclass[oneside,msc,12pt]{AUTthesis}
+
+% بارگذاری بسته‌های گرافیکی، ریاضی و فلوچارت (قبل از commands)
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[chapter]{algorithm}
+\usepackage{algorithmic}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{array}
+
+% فراخوانی فایل تنظیمات اصلی دانشگاه
+\input{commands}
+
+% تنظیم حذف کادرهای رنگی دور لینک‌ها بدون ایجاد خطای Option Clash
+\hypersetup{hidelinks}
+
+\begin{document}
+\baselineskip=.75cm
+\linespread{1.75}
+
+\input{fa_title} % صفحه عنوان فارسی
+%\input{taid}     % تاییدیه دفاع
+
+%\input{Chant} % طبق دستورالعمل بند ۱ کامنت شد
+\input{acknowledgement} % سپاس‌گزاری و چکیده
+
+\pagenumbering{alph}
+\input{TOC-TOF-LOT}      % فهرست مطالب، اشکال و جداول
+%\input{list-of-symbols}   % فهرست نمادها
+
+\pagenumbering{arabic}
+\pagestyle{plain} 
+
+% تنظیم دقیق فصل‌ها در ۳ فصل مجزا (بند ۲)
+\input{chapter1} 
+\include{chapter2} 
+\include{chapter3} 
+
+% مراجع و پیوست‌ها
+\chapterfont{\vspace*{-2em}\centering\LARGE}%
+\appendix
+\nocite{*}
+\bibliographystyle{plain-fa}
+\bibliography{references}
+
+\end{document}
